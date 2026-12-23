@@ -20,14 +20,22 @@
 
 #include "moba-light-bulb.h"
 
-BulbLight::BulbLight(uint8_t pin): pin{pin} {
-    pinMode(pin, OUTPUT);
-    off();
+BulbLight::BulbLight(const uint8_t pin): pin{pin} {
 }
 
 BulbLight::~BulbLight() {
     off();
 }
+
+void BulbLight::setup() {
+    pinMode(pin, OUTPUT);
+    off();
+}
+
+int BulbLight::getPin() const {
+    return pin;
+}
+
 
 void BulbLight::on() {
     digitalWrite(pin, INVERT_VAL_LOG(HIGH));
@@ -38,5 +46,4 @@ void BulbLight::off() {
 }
 
 void BulbLight::handle() {
-    return;
 }

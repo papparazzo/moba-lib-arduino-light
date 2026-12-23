@@ -28,6 +28,10 @@ class BulbLight: public InterfaceLight {
         BulbLight(uint8_t pin);
         virtual ~BulbLight();
 
+        virtual void setup();
+
+        virtual int getPin() const;
+
         virtual void on();
         virtual void off();
 

@@ -1,4 +1,5 @@
 # ide project files
 /nbproject/
 /.vscode
+/.idea
 
