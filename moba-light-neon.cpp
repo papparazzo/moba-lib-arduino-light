@@ -21,7 +21,9 @@
 #include "moba-light-neon.h"
 #include "Arduino.h"
 
-NeonLight::NeonLight(uint8_t pin): BulbLight{pin} {
+NeonLight::NeonLight(uint8_t pin, uint32_t startMin, uint32_t startMax) :
+BulbLight{pin}, startMin {startMin}, startMax{startMax} {
+
 }
 
 void NeonLight::on() {
@@ -29,8 +31,11 @@ void NeonLight::on() {
         return;
     }
     prevTimestamp = millis();
-    analogWrite(pin, INVERT_VAL_BIN(3));
-    interval = 500;
+    prevTimestampEffect = millis();
+    interval = 0;
+    startupDuration = random(startMin, startMax); // Startdauer des Zündvorgangs
+    ledIsOn = false;
+    digitalWrite(pin, INVERT_VAL_LOG(LOW));
     state = State::STARTING;
 }
 
@@ -48,7 +53,7 @@ void NeonLight::handle() {
 
     flicker(currentTimestamp);
 
-    if (currentTimestamp - prevTimestamp > (uint16_t)(random(200, 400) * 10)) {
+    if (currentTimestamp - prevTimestamp > startupDuration) {
         state = State::RUNNING;
         digitalWrite(pin, INVERT_VAL_LOG(HIGH));
     }
@@ -59,13 +64,23 @@ void NeonLight::flicker(unsigned long currentTimestamp) {
         return;
     }
 
-    if (brightness >= 200) {
-        brightness = 3;
-        interval = random(600, 1000);
-    } else {
-        brightness = random(3, 255);
-        interval = 30;
+    ledIsOn = !ledIsOn;                        // hart umschalten
+
+    // Fortschritt des Zuendens: 0 % (gerade an) .. 100 % (fast stabil)
+    uint32_t elapsed = currentTimestamp - prevTimestamp;
+    if (elapsed > startupDuration) {
+        elapsed = startupDuration;
     }
-    analogWrite(pin, INVERT_VAL_BIN(brightness));
+    uint32_t progress = (elapsed * 100) / startupDuration;   // 0..100
+
+    if (ledIsOn) {
+        digitalWrite(pin, INVERT_VAL_LOG(HIGH));   // Blitz: wird laenger
+        interval = random(20 + (progress * 30) / 100,       //  20 -> 50
+                          120 + (progress * 180) / 100);    // 120 -> 300
+    } else {
+        digitalWrite(pin, INVERT_VAL_LOG(LOW));    // Luecke: wird kuerzer
+        interval = random(10 + (progress * 20) / 100,       //  10 -> 30  (untere Grenze)
+                          400 - (progress * 370) / 100);    // 400 -> 30  (obere Grenze)
+    }
     prevTimestampEffect = currentTimestamp;
 }

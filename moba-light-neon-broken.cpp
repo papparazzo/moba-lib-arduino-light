@@ -21,7 +21,7 @@
 #include "moba-light-neon-broken.h"
 #include "Arduino.h"
 
-BrokenNeonLight::BrokenNeonLight(uint8_t pin): NeonLight{pin} {
+BrokenNeonLight::BrokenNeonLight(uint8_t pin, uint32_t startMin, uint32_t startMax): NeonLight{pin, startMin, startMax} {
 }
 
 void BrokenNeonLight::handle() {
@@ -31,20 +31,54 @@ void BrokenNeonLight::handle() {
         return;
     }
 
-    if(state == State::RUNNING) {
-        // FIXME If sometimes broken == true
-        if (currentTimestamp - prevTimestamp > (uint16_t)(random(400, 500) * 10)) {
-            state = State::STARTING;
-            prevTimestamp = currentTimestamp;
-        }
+    if (state == State::RUNNING) {
+        brokenFlicker(currentTimestamp);
         return;
     }
 
     flicker(currentTimestamp);
 
-    if (currentTimestamp - prevTimestamp > (uint16_t)(random(100, 300) * 10)) {
+    if (currentTimestamp - prevTimestamp > startupDuration) {
         state = State::RUNNING;
-        analogWrite(pin, INVERT_VAL_BIN(3));
-        prevTimestamp = currentTimestamp;
+        ledIsOn = true;
+        inBurst = false;
+        digitalWrite(pin, INVERT_VAL_LOG(HIGH));
+        interval = random(2000, 8000);         // Ruhephase bis zur ersten Stoerung
+        prevTimestampEffect = currentTimestamp;
     }
 }
+
+
+void BrokenNeonLight::brokenFlicker(unsigned long currentTimestamp) {
+    if (currentTimestamp - prevTimestampEffect < interval) {
+        return;
+    }
+
+    if (!inBurst) {
+        // Ruhephase vorbei -> Stoer-Burst starten
+        inBurst = true;
+        burstEnd = currentTimestamp + random(100, 700);   // Dauer des Flackerns
+        ledIsOn = false;
+        digitalWrite(pin, INVERT_VAL_LOG(LOW));
+        interval = random(20, 90);                        // schnelles Zucken
+        prevTimestampEffect = currentTimestamp;
+        return;
+    }
+
+    if (currentTimestamp >= burstEnd) {
+        // Burst vorbei -> wieder stabil an, naechste Stoerung planen
+        inBurst = false;
+        ledIsOn = true;
+        digitalWrite(pin, INVERT_VAL_LOG(HIGH));
+        interval = random(2000, 8000);
+        prevTimestampEffect = currentTimestamp;
+        return;
+    }
+
+    // Burst laeuft -> hart weiterzucken
+    ledIsOn = !ledIsOn;
+    digitalWrite(pin, INVERT_VAL_LOG(ledIsOn ? HIGH : LOW));
+    interval = random(20, 90);
+    prevTimestampEffect = currentTimestamp;
+}
+

@@ -25,7 +25,7 @@
 
 class NeonLight: public BulbLight {
     public:
-        NeonLight(uint8_t pin);
+        NeonLight(uint8_t pin, uint32_t startMin = 2000, uint32_t startMax = 4000);
 
         virtual void on();
         virtual void off();
@@ -45,6 +45,12 @@ class NeonLight: public BulbLight {
         uint32_t interval; 
         uint32_t prevTimestamp;
         uint32_t prevTimestampEffect;  
+        uint32_t startupDuration;
+
+        uint32_t startMin;
+        uint32_t startMax;
+
+        bool ledIsOn;
 
         void flicker(unsigned long currentTimestamp);
 };

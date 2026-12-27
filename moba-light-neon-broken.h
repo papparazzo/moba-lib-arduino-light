@@ -25,7 +25,11 @@
 
 class BrokenNeonLight: public NeonLight {
     public:
-        BrokenNeonLight(uint8_t pin);
+        BrokenNeonLight(uint8_t pin, uint32_t startMin = 2000, uint32_t startMax = 4000);
         
         virtual void handle();
+    private:
+        void brokenFlicker(unsigned long currentTimestamp);
+        bool inBurst = false;
+        uint32_t burstEnd = 0;          // Zeitpunkt, an dem der aktuelle Burst endet
 };
