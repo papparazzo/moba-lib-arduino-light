@@ -38,7 +38,7 @@ class FlashLight: public BulbLight {
         uint32_t prevTimestamp;
 
     private:
-        uint8_t  curState;
+        uint8_t  curState{LOW};
         
         void toggle(uint32_t interval);
 };

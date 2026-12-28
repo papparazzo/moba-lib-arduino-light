@@ -34,8 +34,6 @@ class InterfaceLight {
 
         virtual void setup() = 0;
 
-        virtual int getPin() const = 0;
-
         virtual void on() = 0;
         virtual void off() = 0;
 

@@ -21,15 +21,18 @@
 #include "moba-light-fairy.h"
 
 FairyLight::FairyLight(uint8_t pins[], uint8_t pinsCount, uint32_t interval):
-pins{pins}, pinsCount{pinsCount}, isActive{false}, ptr{0}, interval{interval} {
-    for (uint8_t i = 0; i < pinsCount; ++i) {
-        pinMode(pins[i], OUTPUT);
-        digitalWrite(pins[i], INVERT_VAL_LOG(LOW));
-    }
+pins{pins}, pinsCount{pinsCount}, isActive{false}, ptr{0}, interval{interval}, isSleeping{false} {
 }
 
 FairyLight::~FairyLight() {
     off();
+}
+
+void FairyLight::setup() {
+    for (uint8_t i = 0; i < pinsCount; ++i) {
+        pinMode(pins[i], OUTPUT);
+        digitalWrite(pins[i], INVERT_VAL_LOG(LOW));
+    }
 }
 
 void FairyLight::on() {

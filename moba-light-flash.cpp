@@ -1,4 +1,3 @@
-
 /*
  *  Project:    moba-lib-arduino-light
  *
@@ -25,7 +24,7 @@ FlashLight::FlashLight(uint8_t pin, uint32_t tOn, uint32_t tOff): BulbLight{pin}
 }
 
 void FlashLight::handle() {
-    if(!isActive | isSleeping) {
+    if(!isActive || isSleeping) {
         return;
     }
 

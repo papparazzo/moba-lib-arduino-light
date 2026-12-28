@@ -41,8 +41,7 @@ class NeonLight: public BulbLight {
 
         State state = State::OFF;
 
-        uint8_t brightness;
-        uint32_t interval; 
+        uint32_t interval;
         uint32_t prevTimestamp;
         uint32_t prevTimestampEffect;  
         uint32_t startupDuration;

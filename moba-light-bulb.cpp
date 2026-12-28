@@ -32,10 +32,6 @@ void BulbLight::setup() {
     off();
 }
 
-int BulbLight::getPin() const {
-    return pin;
-}
-
 void BulbLight::on() {
     isActive = true;
     if (!isSleeping) {

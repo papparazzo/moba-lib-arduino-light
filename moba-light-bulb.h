@@ -30,8 +30,6 @@ class BulbLight: public InterfaceLight {
 
         virtual void setup();
 
-        virtual int getPin() const;
-
         virtual void on();
         virtual void off();
 

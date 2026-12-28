@@ -33,12 +33,18 @@ class LightCollection {
         LightCollection(LightGroup* groups, uint8_t count);
 
         void setup();
-        void handle();
-        void test();
-
-        void switchGroup(uint8_t targetId, bool on);
+        void handle(char* data);
 
     private:
+        void switchSinglePorts(char* payload, bool on);
+        void switchGroup(uint8_t targetId, bool on);
+        void switchGroups(char *payload, bool on);
+        void parseMessage(char* data);
+
+        void sleep();
+        void wake();
+        void test();
+
         uint8_t groupCount;
         LightGroup* groups;
 
@@ -48,21 +54,22 @@ class LightCollection {
                     testGroupIdx = lc->groupCount - 1;
                     testItemIdx = lc->groups[testGroupIdx].count - 1;
                 }
+
                 bool next() {
-                    lc->groups[testGroupIdx].items[testItemIdx]->off();
+
+                    if (lc->groups[testGroupIdx].count > 0) {
+                        lc->groups[testGroupIdx].items[testItemIdx]->off();
+                    }
 
                     if (!firstRun && testItemIdx == lc->groups[testGroupIdx].count - 1 && testGroupIdx == lc->groupCount - 1) {
                         firstRun = true;
                         return true;
                     }
 
-                    if (testItemIdx++; testItemIdx == lc->groups[testGroupIdx].count) {
-                        testGroupIdx++;
+                    testItemIdx++;
+                    if (testItemIdx >= lc->groups[testGroupIdx].count) {
                         testItemIdx = 0;
-                    }
-
-                    if (testGroupIdx == lc->groupCount) {
-                        testGroupIdx = 0;
+                        testGroupIdx = (testGroupIdx + 1) % lc->groupCount;
                     }
 
                     lc->groups[testGroupIdx].items[testItemIdx]->on();
@@ -75,4 +82,6 @@ class LightCollection {
                 uint8_t testItemIdx = 0;
                 bool firstRun = true;
         };
+
+        TestMode testMode{this};
 };
