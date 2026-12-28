@@ -36,7 +36,6 @@ class FlashLight: public BulbLight {
         const uint32_t tOff;
         
         uint32_t prevTimestamp;
-        bool     isActive;
 
     private:
         uint8_t  curState;

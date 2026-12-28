@@ -39,5 +39,8 @@ class InterfaceLight {
         virtual void on() = 0;
         virtual void off() = 0;
 
+        virtual void sleep() = 0;
+        virtual void wake() = 0;
+
         virtual void handle() = 0;
 };

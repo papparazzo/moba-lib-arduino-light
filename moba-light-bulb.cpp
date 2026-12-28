@@ -36,13 +36,28 @@ int BulbLight::getPin() const {
     return pin;
 }
 
-
 void BulbLight::on() {
-    digitalWrite(pin, INVERT_VAL_LOG(HIGH));
+    isActive = true;
+    if (!isSleeping) {
+        digitalWrite(pin, INVERT_VAL_LOG(HIGH));
+    }
 }
 
 void BulbLight::off() {
+    isActive = false;
     digitalWrite(pin, INVERT_VAL_LOG(LOW));
+}
+
+void BulbLight::sleep() {
+    isSleeping = true;
+    digitalWrite(pin, INVERT_VAL_LOG(LOW));
+}
+
+void BulbLight::wake() {
+    isSleeping = false;
+    if (isActive) {
+        digitalWrite(pin, INVERT_VAL_LOG(HIGH));
+    }
 }
 
 void BulbLight::handle() {

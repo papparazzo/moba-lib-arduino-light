@@ -45,11 +45,11 @@ void NeonLight::off() {
 }
 
 void NeonLight::handle() {
-    auto currentTimestamp = millis();
-
-    if(state == State::OFF || state == State::RUNNING) {
+    if(state == State::OFF || state == State::RUNNING || isSleeping) {
         return;
     }
+
+    auto currentTimestamp = millis();
 
     flicker(currentTimestamp);
 

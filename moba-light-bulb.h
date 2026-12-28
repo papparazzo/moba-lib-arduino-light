@@ -35,8 +35,13 @@ class BulbLight: public InterfaceLight {
         virtual void on();
         virtual void off();
 
+        virtual void sleep();
+        virtual void wake();
+
         virtual void handle();
 
     protected:
         const uint8_t pin;
+        bool isActive{false};
+        bool isSleeping{false};
 };

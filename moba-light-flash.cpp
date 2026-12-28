@@ -21,11 +21,11 @@
 
 #include "moba-light-flash.h"
 
-FlashLight::FlashLight(uint8_t pin, uint32_t tOn, uint32_t tOff): BulbLight{pin}, tOn{tOn}, tOff{tOff}, isActive{false} {
+FlashLight::FlashLight(uint8_t pin, uint32_t tOn, uint32_t tOff): BulbLight{pin}, tOn{tOn}, tOff{tOff} {
 }
 
 void FlashLight::handle() {
-    if(!isActive) {
+    if(!isActive | isSleeping) {
         return;
     }
 

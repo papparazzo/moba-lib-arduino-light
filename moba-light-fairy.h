@@ -34,6 +34,9 @@ class FairyLight: public InterfaceLight {
 
         virtual void handle();
 
+        virtual void sleep();
+        virtual void wake();
+
     protected:     
         static const uint32_t ON_INTERVALL = 5;
         
@@ -44,4 +47,5 @@ class FairyLight: public InterfaceLight {
         
         uint32_t interval;
         uint32_t prevTimestamp;
+        bool isSleeping{false};
 };

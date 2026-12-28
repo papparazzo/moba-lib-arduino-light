@@ -24,7 +24,7 @@ HalideLight::HalideLight(uint8_t pin, uint32_t tOn, uint32_t tOff) : FlashLight{
 }
 
 void HalideLight::handle() {
-    if((isActive && brightness == 255) || (!isActive && brightness == 0)) {
+    if((isActive && brightness == 255) || (!isActive && brightness == 0) || isSleeping) {
         return;
     }
 

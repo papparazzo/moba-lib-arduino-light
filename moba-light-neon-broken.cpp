@@ -25,11 +25,11 @@ BrokenNeonLight::BrokenNeonLight(uint8_t pin, uint32_t startMin, uint32_t startM
 }
 
 void BrokenNeonLight::handle() {
-    auto currentTimestamp = millis();
-
-    if(state == State::OFF) {
+    if(state == State::OFF || isSleeping) {
         return;
     }
+
+    auto currentTimestamp = millis();
 
     if (state == State::RUNNING) {
         brokenFlicker(currentTimestamp);

@@ -43,7 +43,7 @@ void FairyLight::off() {
 }
 
 void FairyLight::handle() {
-    if(!isActive) {
+    if(!isActive || isSleeping) {
         return;
     }
 
@@ -56,4 +56,13 @@ void FairyLight::handle() {
     ptr = (ptr + 1) % pinsCount;   
     digitalWrite(pins[ptr], INVERT_VAL_LOG(HIGH));
     prevTimestamp = currentMillis;
+}
+
+void FairyLight::sleep() {
+    isSleeping = true;
+    digitalWrite(pins[ptr], INVERT_VAL_LOG(LOW));
+}
+
+void FairyLight::wake() {
+    isSleeping = false;
 }
